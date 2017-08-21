@@ -8,6 +8,7 @@ displaytext = Displayed name of checklist page
 menutext = Jump to checklist page from pluginmenu
 
 Examples:
+
 sw_checklist:Preflight Inspection Default Cessna 172SP
 
 sw_checklist:Before Engine Start
