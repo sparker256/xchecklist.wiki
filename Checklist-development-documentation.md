@@ -81,11 +81,11 @@ expressions.
 
     true when the dataref "test/dataref" changes by more than 1 after the item is activated
 
-`test/dataref:10:20`
+`test/dataref:10|20`
 
     true when the "test/dataref" is in the interval of 10 to 20.
 
-`test/dataref:10|20`
+`test/dataref:10:20`
 
     true when the "test/dataref" changes from lower than 10 to higher than 20. If the dataref's
     value is not lower than 10 when the check is activated, it has to get below 10 first.
