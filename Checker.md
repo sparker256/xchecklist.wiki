@@ -15,4 +15,4 @@ The second argument is optional and is a number 1 – 4.
 
 3 Will do both 1 & 2.
 
-4 Will do regression testing
+4 Will do regression testing. Look in regres_test1.txt for explanation and examples.
