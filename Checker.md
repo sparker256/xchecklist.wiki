@@ -7,12 +7,12 @@ On 64 bit Linux the syntax would be “lin_checker_64bit clist.txt 1”
 
 The first argument is the name of the checklist you want to check.
 
-The second argument is a number 1 – 4.
+The second argument is optional and is a number 1 – 4.
 
 1 Will print out parser internal working (good for parser/lexer development).
 
 2 Will evaluate expressions.
 
-3 Will do both.
+3 Will do both 1 & 2.
 
 4 Will do regression testing
