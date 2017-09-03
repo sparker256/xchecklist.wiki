@@ -14,7 +14,7 @@ without cluttering the menu with the interim pages.
 `sw_checklist:Checklist name:Menu name`
 
 The checklist itself can contain several types of statements:
-  - **sw_item** - normal checklist item - spoken by copilot, checkable both manually and automaticaly
+  - **sw_item** - normal checklist item - spoken by copilot, checkable both manually and automatically
   - **sw_iteminfo** - checklist item, checkable only by fulfilling the condition
   - **sw_itemvoid** - noncheckable checklist item; ignored by copilot
   - **sw_remark** - remarks spoken by copilot (no condition, non-checkable)
@@ -132,7 +132,7 @@ Several dataref expressions can be combined using boolean operations.
 
 `(expression1)&&(expression2)`
 
-    true when both expressons are true
+    true when both expressions are true
 
 `(expression1)||(expression2)`
 
@@ -151,7 +151,7 @@ that it has to have the dataref expression specified.
 `sw_iteminfo:Item label|Check label:test/dataref:1`
 
 ## sw_itemvoid
-This item is usefull for adding delimiters, welcome messages and other parts of checklist, that are just
+This item is useful for adding delimiters, welcome messages and other parts of checklist, that are just
 displayed. Also they aren't read by the speech synthesizer.
 
 `sw_itemvoid:Item label|Check label`
@@ -176,20 +176,20 @@ _might for example pop up after take off checklist when you reach certain altitu
 _checklist when a fire alarm sounds, ... Unfortunately there seems to be a downside to this kind of_
 _automation - in my view the pilot should know when a certain checklist is due and he should open it_
 _by himself - that way his memory is exercised and I think it also adds to the realism of the simulation_
-_(checklists don't pop up automaticaly in real plane either)... Also inflight emergencies might be a good_
+_(checklists don't pop up automatically in real plane either)... Also inflight emergencies might be a good_
 _example of this view - the pilot should be able to identify the source of the problem, while if the correct_
 _emergency checklist pops up by itself, it is a sort of giveaway..._
 
-_On the other hand, some people might argue that when a checklist pops up automaticaly, it remindes the pilot_
+_On the other hand, some people might argue that when a checklist pops up automatically, it reminds the pilot_
 _to perform it, so when in the real plane, he/she will remember to perform the checklist. _
 
 _So feel free to use sw_show, just think whether it will really help pilots learning..._
 
 
 ## sw_continue
-This is another item that doesn't show on the checkist, but it allows creation of "seamless" multipage
+This is another item that doesn't show on the checklist, but it allows creation of "seamless" multi-page
 checklists. If this statement is specified for a given checklist, then when the said checklist is finished,
-the checklist spacified by the sw_continue is opened up automaticaly.
+the checklist specified by the sw_continue is opened up automatically.
 When no label is specified, next checklist is used, otherwise a checklist with a given label (first field
 of sw_checklist) is displayed.
 
@@ -197,10 +197,19 @@ of sw_checklist) is displayed.
 
 `sw_continue:Checklist name`
 
+### New in 1.26b7
+Since 1.26b7 there is a possibility to attach a dataref condition to the sw_continue and several sw_continue statements can be attached to a checklist. This allows you to create a conditional "detours" in the checklist flow - for example when some equipment is used optionally, you can add a checklist page that reflects its usage. 
+
+The sw_continue statement conditions are analyzed from the top to the bottom and the first one whose condition is true (or without a condition) is followed. Since the conditions are checked only at the moment the checklist is finished,
+dataref conditions analyzing dataref evolution in time ("+>", "-<", "><", ...) can't be used, as they always evaluate false when checked for the first time.
+
+    sw_continue:Start with GPU:sim/cockpit/electrical/gpu_on:1
+    sw_continue:Start without GPU
+
 ## sw_rcolsize
 Checklist window width is determined automatically from the length of items displayed. Item sw_rcolsize
 explicitly specifies width of the right side field, which helps to keep checklist from changing width when
-differnet pages are displayed.
+different pages are displayed.
 
 `sw_rcolsize : 150`
 
