@@ -7,6 +7,8 @@ On 64 bit Linux the syntax would be “lin_checker_64bit clist.txt 1”
 
 The first argument is the name of the checklist you want to check.
 
+With only the checklist name as a first argument and no second argument, the checker performs a simple syntax check with minimal output, most useful during checklist development.
+
 The second argument is optional and is a number 1 – 4.
 
 1 Will print out parser internal working (good for parser/lexer development).
@@ -25,10 +27,12 @@ like DataRefTool’s drt_last_run_datarefs.txt found in X-Plane Output/preferenc
 In this case the dictionary would be named clist_dict_drt_last_run_datarefs.txt and
 put in a folder named Xchecklist_Checker.
 
-Next I open terminal and type CD and a space then drag the Xchecklist_Checker
-folder into it then press enter.
+To execute properly, you need to set the active working directory to the directory where all the files (checker, checklist and dictionary) are located. The following procedure simplifies the process:
 
-Next drag the checker into the terminal.
+Open terminal window and type CD, followed by a space. Then drag the Xchecklist_Checker
+folder into the terminal window. Press enter. You have just set the active directory
 
-Next drag the checklist which can be from anywhere you are going to test into the
+Next drag the checker file into the terminal window. This will type the checker command with its pathname for you.
+
+Next drag the checklist name which can be from anywhere you are going to test into the
 terminal and press enter.
